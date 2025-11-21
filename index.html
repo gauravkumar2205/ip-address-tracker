@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple IP Address Tracker</title>
+<style>
+  body{font-family:Arial;background:#f2f2f2;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+  .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2);width:320px;text-align:center}
+  h2{margin-top:0}
+  .item{margin:10px 0;font-size:18px}
+  button{padding:10px 18px;font-size:16px;border:none;border-radius:6px;background:#4caf50;color:#fff;cursor:pointer}
+  button:active{background:#409844}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>IP Address Tracker</h2>
+  <div class="item"><strong>Your IP:</strong> <span id="ip">---</span></div>
+  <div class="item"><strong>City:</strong> <span id="city">---</span></div>
+  <div class="item"><strong>Region:</strong> <span id="region">---</span></div>
+  <div class="item"><strong>Country:</strong> <span id="country">---</span></div>
+  <div class="item"><strong>ISP:</strong> <span id="isp">---</span></div>
+
+  <button id="getData">Get My IP Info</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+$(document).ready(function(){
+
+  $('#getData').click(function(){
+
+    $.getJSON('https://ipapi.co/json/', function(data){
+      $('#ip').text(data.ip);
+      $('#city').text(data.city);
+      $('#region').text(data.region);
+      $('#country').text(data.country_name);
+      $('#isp').text(data.org);
+    }).fail(function(){
+      alert('Unable to fetch IP information.');
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
